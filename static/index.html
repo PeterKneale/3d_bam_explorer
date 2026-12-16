@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>3D BAM Explorer</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+}}
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<header id="bar">
+  <span id="file" class="pill"></span>
+  <form id="goform">
+    <input id="region" spellcheck="false" autocomplete="off" placeholder="chr1:10,000-11,000">
+    <button>Go</button>
+  </form>
+  <button id="prev" title="Previous window  [">◀</button>
+  <button id="next" title="Next window  ]">▶</button>
+  <label>Width
+    <select id="width">
+      <option>200</option><option selected>1000</option><option>2000</option>
+      <option>5000</option><option>10000</option><option>20000</option>
+    </select>
+  </label>
+  <label>Colour
+    <select id="colour">
+      <option value="strand">strand</option>
+      <option value="mapq">MAPQ</option>
+      <option value="bq">base quality</option>
+      <option value="rg">read group</option>
+      <option value="pair">pair orientation</option>
+    </select>
+  </label>
+  <label>Min MAPQ <input id="mapq" type="number" min="0" max="255" value="0"></label>
+  <label><input type="checkbox" id="dup"> duplicates</label>
+  <label><input type="checkbox" id="sec" checked> secondary</label>
+  <label><input type="checkbox" id="supp" checked> supplementary</label>
+  <label><input type="checkbox" id="clips" checked> soft clips</label>
+  <label><input type="checkbox" id="hideMatch"> mismatches only</label>
+  <button id="walk" title="First-person mode (Esc to leave)">Walk</button>
+</header>
+
+<div id="status"></div>
+<div id="tip" hidden></div>
+<div id="crosshair" hidden></div>
+<aside id="detail" hidden></aside>
+
+<footer id="legend">
+  <div class="row">
+    <span><i style="background:#3cb44b"></i>A</span>
+    <span><i style="background:#4a6fe3"></i>C</span>
+    <span><i style="background:#f5a623"></i>G</span>
+    <span><i style="background:#e6194b"></i>T</span>
+    <span><i style="background:#b04fd8"></i>insertion</span>
+    <span><i style="background:#dddddd"></i>deletion</span>
+    <span><i style="background:#2f8f9f"></i>splice / skip</span>
+  </div>
+  <div class="row" id="modeLegend"></div>
+  <div class="hint">
+    Drag to pan · right-drag to orbit · scroll to zoom · click a read for details ·
+    <kbd>[</kbd> <kbd>]</kbd> move window · Walk: <kbd>WASD</kbd> <kbd>Q</kbd>/<kbd>E</kbd> down/up, <kbd>Shift</kbd> fast
+  </div>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

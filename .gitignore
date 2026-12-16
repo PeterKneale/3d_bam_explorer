@@ -1,0 +1,39 @@
+# Sequencing reads, alignments and their indexes: never commit (see scripts/check_no_genomic_data.py)
+*.bam
+*.bai
+*.csi
+*.cram
+*.crai
+*.sam
+*.sam.gz
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+
+# Reference genomes and their indexes
+*.fa
+*.fa.gz
+*.fasta
+*.fasta.gz
+*.fna
+*.fna.gz
+*.fas
+*.ffn
+*.frn
+*.fai
+*.gzi
+*.dict
+*.2bit
+
+# Variant calls
+*.vcf
+*.vcf.gz
+*.bcf
+*.tbi
+
+# Tooling
+__pycache__/
+.venv/
+node_modules/
+.DS_Store
