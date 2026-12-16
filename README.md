@@ -3,6 +3,8 @@
 Walk through an indexed BAM/CRAM as a 3D voxel world. Runs entirely on your machine: a small Python
 server reads the BAM with pysam and a three.js page renders it. Data never leaves localhost.
 
+![Pileup with coverage towers and a heterozygous 3 bp deletion](docs/screenshots/overview.png)
+
 ```sh
 uv run server.py path/to/reads.bam                 # opens http://127.0.0.1:8765
 uv run server.py reads.bam --ref genome.fa         # better mismatch calls; required for CRAM
@@ -32,6 +34,28 @@ Controls: drag to pan, right-drag to orbit, scroll to zoom, arrows/WASD to slide
 window. **Walk** gives a first-person fly mode (WASD, Q/E down/up, Shift fast, Esc to leave).
 
 Windows are capped at 20 kb and 3,000 reads (reservoir-sampled, coverage still uses every read).
+
+## Screenshots
+
+All taken from the synthetic demo BAM below.
+
+**SNVs.** Two heterozygous SNPs (sparse diagonals) and a homozygous one (solid red wall); the
+coverage towers switch to allele colours where reads disagree with the reference.
+
+![Heterozygous and homozygous SNVs](docs/screenshots/snvs.png)
+
+**Mismatches only.** Hiding matching bases leaves variants standing out from sequencing noise.
+
+![Mismatches-only view](docs/screenshots/mismatches.png)
+
+**Read details.** Pair-orientation colouring, a 7 bp insertion (purple posts) with its hover
+tooltip, and a selected read outlined with its full record and a jump-to-mate button.
+
+![Selected read with detail panel and insertion tooltip](docs/screenshots/details.png)
+
+**Splicing.** RNA-style reads over two exons, with the intron bridged by teal skip (N) lines.
+
+![Spliced reads across an intron](docs/screenshots/splicing.png)
 
 ## Demo data
 
